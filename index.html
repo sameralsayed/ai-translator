@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Translator - Free web-based translation tool. Translate text between 30+ languages instantly with AI-powered accuracy. Features text-to-speech, history, favorites, and more.">
+    <meta name="keywords" content="AI Translator, Translate, Translation, Language, Text Translation, Free Translator, Online Translator, Multi-language, Speech to Text, Text to Speech, Arabic Translation, English Translation">
+    <meta name="author" content="Samer Elsayed">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="AI Translator - Free Multi-Language Translation Tool">
+    <meta property="og:description" content="Translate text between 30+ languages instantly with AI-powered accuracy. Text-to-speech, history, and favorites included.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Translator - Free Multi-Language Translation Tool">
+    <meta name="twitter:description" content="Translate text between 30+ languages instantly with AI-powered accuracy.">
+    <title>AI Translator - Free Multi-Language Translation Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <div class="brand-icon"><i class="fas fa-language"></i></div>
+                <span>AI Translator</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#translator">Translate</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#favorites">Favorites</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#history">History</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content text-center">
+                <div class="hero-badge"><i class="fas fa-wand-magic-sparkles"></i> AI-Powered Translation</div>
+                <h1>AI <span class="gradient-text">Translator</span></h1>
+                <p class="hero-subtitle">Translate text between 30+ languages instantly with AI-powered accuracy. Fast, free, and privacy-focused.</p>
+                <div class="hero-actions">
+                    <button class="btn-primary-custom" onclick="scrollToSection('translator')"><i class="fas fa-language"></i> Start Translating</button>
+                    <button class="btn-outline-custom" onclick="scrollToSection('features')"><i class="fas fa-star"></i> Features</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="30">0</div>
+                        <div class="stat-label">Languages</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="1000000">0</div>
+                        <div class="stat-label">Translations</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="99">0</div>
+                        <div class="stat-label">Accuracy %</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Translator Section -->
+    <section class="translator-section" id="translator">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Instant <span class="gradient-text">Translation</span></h2>
+                <p class="section-subtitle">Type, speak, or paste text to translate instantly</p>
+            </div>
+
+            <div class="translator-card">
+                <!-- Language Selector -->
+                <div class="lang-bar">
+                    <div class="lang-select-wrapper">
+                        <select class="lang-select" id="sourceLang">
+                            <option value="auto">Auto Detect</option>
+                            <option value="en">English</option>
+                            <option value="ar">Arabic</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                            <option value="es">Spanish</option>
+                            <option value="it">Italian</option>
+                            <option value="pt">Portuguese</option>
+                            <option value="ru">Russian</option>
+                            <option value="zh">Chinese</option>
+                            <option value="ja">Japanese</option>
+                            <option value="ko">Korean</option>
+                            <option value="tr">Turkish</option>
+                            <option value="nl">Dutch</option>
+                            <option value="pl">Polish</option>
+                            <option value="sv">Swedish</option>
+                            <option value="da">Danish</option>
+                            <option value="fi">Finnish</option>
+                            <option value="no">Norwegian</option>
+                            <option value="uk">Ukrainian</option>
+                            <option value="cs">Czech</option>
+                            <option value="ro">Romanian</option>
+                            <option value="el">Greek</option>
+                            <option value="he">Hebrew</option>
+                            <option value="hi">Hindi</option>
+                            <option value="th">Thai</option>
+                            <option value="vi">Vietnamese</option>
+                            <option value="id">Indonesian</option>
+                            <option value="ms">Malay</option>
+                            <option value="bn">Bengali</option>
+                            <option value="sw">Swahili</option>
+                        </select>
+                    </div>
+                    <button class="swap-btn" onclick="swapLanguages()"><i class="fas fa-right-left"></i></button>
+                    <div class="lang-select-wrapper">
+                        <select class="lang-select" id="targetLang">
+                            <option value="ar">Arabic</option>
+                            <option value="en">English</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                            <option value="es">Spanish</option>
+                            <option value="it">Italian</option>
+                            <option value="pt">Portuguese</option>
+                            <option value="ru">Russian</option>
+                            <option value="zh">Chinese</option>
+                            <option value="ja">Japanese</option>
+                            <option value="ko">Korean</option>
+                            <option value="tr">Turkish</option>
+                            <option value="nl">Dutch</option>
+                            <option value="pl">Polish</option>
+                            <option value="sv">Swedish</option>
+                            <option value="da">Danish</option>
+                            <option value="fi">Finnish</option>
+                            <option value="no">Norwegian</option>
+                            <option value="uk">Ukrainian</option>
+                            <option value="cs">Czech</option>
+                            <option value="ro">Romanian</option>
+                            <option value="el">Greek</option>
+                            <option value="he">Hebrew</option>
+                            <option value="hi">Hindi</option>
+                            <option value="th">Thai</option>
+                            <option value="vi">Vietnamese</option>
+                            <option value="id">Indonesian</option>
+                            <option value="ms">Malay</option>
+                            <option value="bn">Bengali</option>
+                            <option value="sw">Swahili</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Translation Panels -->
+                <div class="translation-panels">
+                    <!-- Source Panel -->
+                    <div class="tpanel source-panel">
+                        <div class="tpanel-header">
+                            <span class="tpanel-label">Source</span>
+                            <div class="tpanel-actions">
+                                <button class="tp-btn" onclick="pasteText()" title="Paste"><i class="fas fa-paste"></i></button>
+                                <button class="tp-btn" onclick="startVoiceInput()" title="Voice Input"><i class="fas fa-microphone"></i></button>
+                                <button class="tp-btn" onclick="clearSource()" title="Clear"><i class="fas fa-times"></i></button>
+                            </div>
+                        </div>
+                        <textarea class="tpanel-textarea" id="sourceText" placeholder="Type or paste text to translate..." oninput="handleInput()"></textarea>
+                        <div class="tpanel-footer">
+                            <span class="char-count" id="sourceCount">0 characters</span>
+                        </div>
+                    </div>
+
+                    <!-- Target Panel -->
+                    <div class="tpanel target-panel">
+                        <div class="tpanel-header">
+                            <span class="tpanel-label">Translation</span>
+                            <div class="tpanel-actions">
+                                <button class="tp-btn" onclick="speakTranslation()" title="Listen"><i class="fas fa-volume-high"></i></button>
+                                <button class="tp-btn" onclick="copyTranslation()" title="Copy"><i class="fas fa-copy"></i></button>
+                                <button class="tp-btn" onclick="toggleFavorite()" title="Save" id="favBtn"><i class="far fa-bookmark"></i></button>
+                            </div>
+                        </div>
+                        <div class="tpanel-result" id="targetText">
+                            <p class="tp-placeholder">Translation will appear here...</p>
+                        </div>
+                        <div class="tpanel-footer">
+                            <span class="detected-lang" id="detectedLang"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Translate Button -->
+                <div class="translate-actions">
+                    <button class="btn-primary-custom btn-lg" onclick="translateText()" id="translateBtn">
+                        <i class="fas fa-language"></i> Translate
+                    </button>
+                </div>
+
+                <!-- Alternative Translations -->
+                <div class="alternatives" id="alternatives" style="display:none;">
+                    <h5><i class="fas fa-lightbulb"></i> Alternative Translations</h5>
+                    <div class="alt-list" id="altList"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Powerful <span class="gradient-text">Features</span></h2>
+                <p class="section-subtitle">Everything you need for seamless translation</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="fc-icon"><i class="fas fa-bolt"></i></div>
+                        <h4>Instant Translation</h4>
+                        <p>Get translations as you type with real-time AI processing</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="fc-icon"><i class="fas fa-language"></i></div>
+                        <h4>30+ Languages</h4>
+                        <p>Translate between English, Arabic, French, German, and 27 more</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="fc-icon"><i class="fas fa-microphone"></i></div>
+                        <h4>Voice Input</h4>
+                        <p>Speak and translate using your device's microphone</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="fc-icon"><i class="fas fa-volume-high"></i></div>
+                        <h4>Text to Speech</h4>
+                        <p>Hear translations spoken aloud in natural voices</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="fc-icon"><i class="fas fa-bookmark"></i></div>
+                        <h4>Favorites</h4>
+                        <p>Save important translations for quick access later</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="fc-icon"><i class="fas fa-clock-rotate-left"></i></div>
+                        <h4>History</h4>
+                        <p>Keep track of all your previous translations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Favorites Section -->
+    <section class="favorites-section" id="favorites">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Saved <span class="gradient-text">Favorites</span></h2>
+                <p class="section-subtitle">Quick access to your saved translations</p>
+            </div>
+            <div class="favorites-list" id="favoritesList"></div>
+            <div class="no-favorites" id="noFavorites">
+                <i class="fas fa-bookmark"></i>
+                <h4>No favorites yet</h4>
+                <p>Click the bookmark icon on any translation to save it here</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history-section" id="history">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="section-title">Translation <span class="gradient-text">History</span></h2>
+                <p class="section-subtitle">Browse your recent translations</p>
+            </div>
+            <div class="history-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="historySearch" placeholder="Search history..." oninput="filterHistory()">
+                </div>
+                <button class="btn-outline-custom" onclick="clearHistory()"><i class="fas fa-trash"></i> Clear All</button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+            <div class="no-history" id="noHistory">
+                <i class="fas fa-clock-rotate-left"></i>
+                <h4>No history yet</h4>
+                <p>Your translation history will appear here</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="brand-icon"><i class="fas fa-language"></i></div>
+                    <span>AI Translator</span>
+                </div>
+                <p class="footer-text">Free, open-source multi-language translation tool. Translate text, voice, and more with AI-powered accuracy.</p>
+                <div class="footer-links">
+                    <a href="#home"><i class="fas fa-home"></i> Home</a>
+                    <a href="#translator"><i class="fas fa-language"></i> Translate</a>
+                    <a href="#favorites"><i class="fas fa-bookmark"></i> Favorites</a>
+                    <a href="#history"><i class="fas fa-clock-rotate-left"></i> History</a>
+                </div>
+                <div class="footer-divider"></div>
+                <p class="footer-copyright">Made by ♥️ Samer Elsayed | <a href="https://bio.link/samer" target="_blank">https://bio.link/samer</a></p>
+                <p class="footer-copyright-2">Copyright &copy; 2026 Samer Elsayed. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
